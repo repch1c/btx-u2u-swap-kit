@@ -1,0 +1,227 @@
+{
+ "status": "FAIL",
+ "scenarios": {
+  "J3 btc_to_btx short timer passes before the taker's claim confirms": {
+   "part1_ok": true,
+   "part1_refunds_sent": [],
+   "part2_outcome": "blind tower's refund replaced the taker's claim: taker lost its side",
+   "part2_tower_A_refunds": [],
+   "part2_blind_tower_tries": [
+    {
+     "kind": "refund",
+     "fee": 2000,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 2000 < 3878'}"
+    },
+    {
+     "kind": "refund",
+     "fee": 20000,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement f65f49eff4976228d19b6cf40661ebceab55b24f9b61"
+    },
+    {
+     "kind": "refund",
+     "fee": 200000,
+     "result": "accepted: f9f223cd609443ddf14d4489b2ffef662d63ecdf74f287887b41fb090b8515ca"
+    }
+   ],
+   "part3_ok": false,
+   "part3_secret_seen": true,
+   "part3_reorg_depth": 1,
+   "part3_refunds_sent": [
+    {
+     "kind": "refund",
+     "fee": 2000,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 2000 < 3878'}"
+    },
+    {
+     "kind": "refund",
+     "fee": 20000,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement f319e74925362613afe81d31216d23029cac874fc680"
+    },
+    {
+     "kind": "refund",
+     "fee": 200000,
+     "result": "accepted: 6c8af0188035c470ba5435e5db3e54430922d862e11ac94fa256ac7588a78fec"
+    },
+    {
+     "kind": "refund",
+     "fee": 2000,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 2000 < 3878'}"
+    },
+    {
+     "kind": "refund",
+     "fee": 20000,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement f319e74925362613afe81d31216d23029cac874fc680"
+    },
+    {
+     "kind": "refund",
+     "fee": 200000,
+     "result": "accepted: 6c8af0188035c470ba5435e5db3e54430922d862e11ac94fa256ac7588a78fec"
+    }
+   ],
+   "passed": false,
+   "seconds": 28.1
+  },
+  "J5-3 btc_to_btx J3 with one tower down": {
+   "part1_ok": true,
+   "part1_refunds_sent": [],
+   "part2_outcome": "blind tower's refund replaced the taker's claim: taker lost its side",
+   "part2_tower_A_refunds": [],
+   "part2_blind_tower_tries": [
+    {
+     "kind": "refund",
+     "fee": 2000,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 2000 < 3878'}"
+    },
+    {
+     "kind": "refund",
+     "fee": 20000,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement 7ae3ef0ccf030f17f7b79d7f39e301f0d9af100a4b97"
+    },
+    {
+     "kind": "refund",
+     "fee": 200000,
+     "result": "accepted: 02bae275fc3d560b019dc1d413fa030a75ec6157bf015cfa963c5fe00571c206"
+    }
+   ],
+   "part3_ok": false,
+   "part3_secret_seen": true,
+   "part3_reorg_depth": 1,
+   "part3_refunds_sent": [
+    {
+     "kind": "refund",
+     "fee": 2000,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 2000 < 3878'}"
+    },
+    {
+     "kind": "refund",
+     "fee": 20000,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement dca01aa38a2f7669a62efd8826c840b875f192fe80ac"
+    },
+    {
+     "kind": "refund",
+     "fee": 200000,
+     "result": "accepted: 1e0ed303281cf0c491d23e7aa11de0c2e2ae34774d639552035da1397fec4a61"
+    }
+   ],
+   "passed": false,
+   "seconds": 33.6
+  },
+  "J3 btx_to_btc short timer passes before the taker's claim confirms": {
+   "part1_ok": true,
+   "part1_refunds_sent": [],
+   "part2_outcome": "the taker's claim held (refund levels could not outbid it)",
+   "part2_tower_A_refunds": [],
+   "part2_blind_tower_tries": [
+    {
+     "kind": "refund",
+     "fee": 10,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 10 < 14'}"
+    },
+    {
+     "kind": "refund",
+     "fee": 400,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement b796c25e6ac947d126e65eeeb8d32b966062467db3ce"
+    },
+    {
+     "kind": "refund",
+     "fee": 2000,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement dcb36c2d0d78c9b4e9a861fa1fabb54ec0b3772e54de"
+    }
+   ],
+   "part3_ok": false,
+   "part3_secret_seen": true,
+   "part3_reorg_depth": 1,
+   "part3_refunds_sent": [
+    {
+     "kind": "refund",
+     "fee": 10,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 10 < 14'}"
+    },
+    {
+     "kind": "refund",
+     "fee": 400,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement b46d890ae22558f4e9cdfcd37c757b734323947e11ca"
+    },
+    {
+     "kind": "refund",
+     "fee": 2000,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement 676087b2eef0074c517bf5ef0d1f4fa23717a8ef3d51"
+    },
+    {
+     "kind": "refund",
+     "fee": 10,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 10 < 14'}"
+    },
+    {
+     "kind": "refund",
+     "fee": 400,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement b46d890ae22558f4e9cdfcd37c757b734323947e11ca"
+    },
+    {
+     "kind": "refund",
+     "fee": 2000,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement 676087b2eef0074c517bf5ef0d1f4fa23717a8ef3d51"
+    }
+   ],
+   "passed": false,
+   "seconds": 28.6
+  },
+  "J5-3 btx_to_btc J3 with one tower down": {
+   "part1_ok": true,
+   "part1_refunds_sent": [],
+   "part2_outcome": "the taker's claim held (refund levels could not outbid it)",
+   "part2_tower_A_refunds": [],
+   "part2_blind_tower_tries": [
+    {
+     "kind": "refund",
+     "fee": 10,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 10 < 14'}"
+    },
+    {
+     "kind": "refund",
+     "fee": 400,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement 0e828c143482eda7775817981ed595f4833608dedc89"
+    },
+    {
+     "kind": "refund",
+     "fee": 2000,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement f5870e09bca5464d0ae1c712a0040c24d3ace89107fc"
+    }
+   ],
+   "part3_ok": false,
+   "part3_secret_seen": true,
+   "part3_reorg_depth": 1,
+   "part3_refunds_sent": [
+    {
+     "kind": "refund",
+     "fee": 10,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 10 < 14'}"
+    },
+    {
+     "kind": "refund",
+     "fee": 400,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement 0afa975d81f2ff7a021f97943dc53878af3d0144b72e"
+    },
+    {
+     "kind": "refund",
+     "fee": 2000,
+     "result": "refused: {'code': -26, 'message': 'insufficient fee, rejecting replacement 329e894fba72e52b9b470a70be94ab5587caa4de19f2"
+    }
+   ],
+   "passed": false,
+   "seconds": 27.9
+  }
+ },
+ "started": "2026-12-15T01:49:23Z",
+ "core": {
+  "core": "btx-swap-core",
+  "protocol": 2
+ },
+ "versions": {
+  "btxd": "/BTX:0.34.18/",
+  "bitcoind": "/Satoshi:32.1.0/"
+ },
+ "core_calls": 155,
+ "finished": "2026-12-15T01:51:51Z",
+ "index_retries": []
+}

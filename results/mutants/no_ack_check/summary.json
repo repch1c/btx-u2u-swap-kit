@@ -1,0 +1,29 @@
+{
+ "status": "FAIL",
+ "scenarios": {
+  "J6 btc_to_btx a tower does not confirm: the maker does not lock": {
+   "maker_refused": null,
+   "lock_on_network": true,
+   "passed": false,
+   "seconds": 4.3
+  },
+  "J6 btx_to_btc a tower does not confirm: the maker does not lock": {
+   "maker_refused": null,
+   "lock_on_network": true,
+   "passed": false,
+   "seconds": 6.4
+  }
+ },
+ "started": "2026-12-15T01:52:48Z",
+ "core": {
+  "core": "btx-swap-core",
+  "protocol": 2
+ },
+ "versions": {
+  "btxd": "/BTX:0.34.18/",
+  "bitcoind": "/Satoshi:32.1.0/"
+ },
+ "core_calls": 22,
+ "finished": "2026-12-15T01:53:27Z",
+ "index_retries": []
+}

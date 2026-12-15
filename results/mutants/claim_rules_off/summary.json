@@ -1,0 +1,93 @@
+{
+ "status": "FAIL",
+ "scenarios": {
+  "S5 btc_to_btx a lying index or service on each side": {
+   "maker_refused": "BTC_DISAGREE",
+   "taker_refused": null,
+   "then_claim": false,
+   "maker_secret_from": "op1",
+   "maker_seen": [
+    [
+     "op0",
+     "no matching secret"
+    ]
+   ],
+   "maker_received": 49999600,
+   "taker_received": 0,
+   "passed": false,
+   "seconds": 7.9
+  },
+  "S7 btc_to_btx maker locks too little": {
+   "maker_refund": 0,
+   "maker_expected": 99980000,
+   "taker_refund": 49998000,
+   "taker_expected": 49998000,
+   "taker_refused": null,
+   "passed": false,
+   "seconds": 13.7
+  },
+  "S8 btc_to_btx taker would claim too late": {
+   "maker_refund": 0,
+   "maker_expected": 199980000,
+   "taker_refund": 49998000,
+   "taker_expected": 49998000,
+   "taker_refused": null,
+   "presign_late": "PRESIGN_REFUND_NEAR",
+   "native_min_refund_margin": {
+    "claim": null
+   },
+   "passed": false,
+   "seconds": 14.5
+  },
+  "S5 btx_to_btc a lying index or service on each side": {
+   "maker_refused": "LOCK_INDEX_INVALID",
+   "taker_refused": null,
+   "then_claim": false,
+   "maker_secret_from": "btc_service_b",
+   "maker_seen": [
+    [
+     "btc_service_a",
+     "no matching secret"
+    ]
+   ],
+   "maker_received": 199980000,
+   "taker_received": 0,
+   "passed": false,
+   "seconds": 10.0
+  },
+  "S7 btx_to_btc maker locks too little": {
+   "maker_refund": 0,
+   "maker_expected": 24998000,
+   "taker_refund": 199980000,
+   "taker_expected": 199980000,
+   "taker_refused": null,
+   "passed": false,
+   "seconds": 27.2
+  },
+  "S8 btx_to_btc taker would claim too late": {
+   "maker_refund": 0,
+   "maker_expected": 49998000,
+   "taker_refund": 199980000,
+   "taker_expected": 199980000,
+   "taker_refused": null,
+   "presign_late": "PRESIGN_REFUND_NEAR",
+   "native_min_refund_margin": {
+    "presign": "{'code': -25, 'message': 'htlc_presign: funding output e9f7bd44bcc6285df7be78c6a77db9867342ed173d8a4c8b4596533211eb3cf8:0 is inside min_refund_margin 40 (blocks), or the chain position is unavailable. Presigning does not authorize a later reveal; recheck before broadcasting'}"
+   },
+   "passed": false,
+   "seconds": 30.0
+  }
+ },
+ "started": "2026-12-15T01:42:30Z",
+ "core": {
+  "core": "btx-swap-core",
+  "protocol": 2
+ },
+ "versions": {
+  "btxd": "/BTX:0.34.18/",
+  "bitcoind": "/Satoshi:32.1.0/"
+ },
+ "core_calls": 91,
+ "finished": "2026-12-15T01:44:44Z",
+ "index_retries": []
+}

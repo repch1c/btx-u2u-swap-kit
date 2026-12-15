@@ -1,0 +1,39 @@
+{
+ "status": "FAIL",
+ "scenarios": {
+  "S5 btc_to_btx a lying index or service on each side": {
+   "maker_refused": "BTC_DISAGREE",
+   "taker_refused": "LOCK_INDEX_INVALID",
+   "then_claim": true,
+   "maker_secret_from": null,
+   "maker_seen": null,
+   "maker_received": 0,
+   "taker_received": 199980000,
+   "passed": false,
+   "seconds": 9.5
+  },
+  "S5 btx_to_btc a lying index or service on each side": {
+   "maker_refused": "LOCK_INDEX_INVALID",
+   "taker_refused": "BTC_DISAGREE",
+   "then_claim": true,
+   "maker_secret_from": null,
+   "maker_seen": null,
+   "maker_received": 0,
+   "taker_received": 49998000,
+   "passed": false,
+   "seconds": 9.5
+  }
+ },
+ "started": "2026-12-15T01:44:44Z",
+ "core": {
+  "core": "btx-swap-core",
+  "protocol": 2
+ },
+ "versions": {
+  "btxd": "/BTX:0.34.18/",
+  "bitcoind": "/Satoshi:32.1.0/"
+ },
+ "core_calls": 25,
+ "finished": "2026-12-15T01:45:32Z",
+ "index_retries": []
+}

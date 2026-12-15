@@ -1,0 +1,18 @@
+{
+  "name": "btx-swap-core",
+  "version": "0.2.5",
+  "description": "BTX light-wallet swap core (Rust, compiled to plain JavaScript with wasm2js). No native code, no WebAssembly, no dependencies. NOT AUDITED, not for real funds.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "index.mjs",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.mjs"
+    }
+  },
+  "files": ["index.mjs", "index.d.ts", "core.mjs"],
+  "sideEffects": false
+}

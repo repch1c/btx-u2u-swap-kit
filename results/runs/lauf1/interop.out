@@ -1,0 +1,5 @@
+FAIL  exception: Error: btxd did not come up in 120 s (an earlier btxd that still holds the datadir lock looks the same)
+    at startNode (file:///Users/admin/Documents/Claude/BTX_SwapNet_lab/qual/runs/20261210_qid_fceb3f4/src/test/recovery-node.mjs:42:11)
+    at async file:///Users/admin/Documents/Claude/BTX_SwapNet_lab/qual/core_025/interop_regtest.mjs:77:3
+
+0 pass, 1 fail

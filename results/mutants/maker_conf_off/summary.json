@@ -1,0 +1,63 @@
+{
+ "status": "FAIL",
+ "scenarios": {
+  "S5 btc_to_btx a lying index or service on each side": {
+   "maker_refused": null,
+   "taker_refused": "LOCK_INDEX_INVALID",
+   "then_claim": true,
+   "maker_secret_from": "op1",
+   "maker_seen": [
+    [
+     "op0",
+     "no matching secret"
+    ]
+   ],
+   "maker_received": 49999600,
+   "taker_received": 199980000,
+   "passed": false,
+   "seconds": 10.0
+  },
+  "R3 btc_to_btx reorg rolls back the taker's lock before the maker locks": {
+   "reorg_depth": 2,
+   "maker_refused": null,
+   "maker_received": 49999600,
+   "taker_received": 199980000,
+   "passed": false,
+   "seconds": 8.6
+  },
+  "S5 btx_to_btc a lying index or service on each side": {
+   "maker_refused": null,
+   "taker_refused": "BTC_DISAGREE",
+   "then_claim": true,
+   "maker_secret_from": "btc_service_b",
+   "maker_seen": [
+    [
+     "btc_service_a",
+     "no matching secret"
+    ]
+   ],
+   "maker_received": 199980000,
+   "taker_received": 49998000,
+   "passed": false,
+   "seconds": 10.0
+  },
+  "R3 btx_to_btc reorg rolls back the taker's lock before the maker locks": {
+   "error": "RpcError('{\\'code\\': -25, \\'message\\': \\'htlc_presign: funding output c03cb17a0b2f442b873323b402892fdb514cc238a904c01a6b5d49ede373b6d8:0 is unconfirmed: the funder can still replace it. Presign once it is confirmed, or pass {\"allow_unconfirmed_funding\": true}\\'}')",
+   "trace": "Traceback (most recent call last):\n  File \"/Users/admin/Documents/Claude/BTX_SwapNet_lab/swap_nutzer_zu_nutzer_20261211/demo/u2u_demo.py\", line 1169, in scenario\n    info = fn()\n  File \"/Users/admin/Documents/Claude/BTX_SwapNet_lab/swap_nutzer_zu_nutzer_20261211/demo/u2u_demo.py\", line 1541, in r3\n    sw.maker_lock()\n    ~~~~~~~~~~~~~^^\n  File \"/Users/admin/Documents/Claude/BTX_SwapNet_lab/swap_nutzer_zu_nutzer_20261211/demo/u2u_demo.py\", line 564, in maker_lock\n    pkg = self.maker_presign(fresh=True)\n  File \"/Users/admin/Documents/Claude/BTX_SwapNet_lab/swap_nutzer_zu_nutzer_20261211/demo/u2u_demo.py\", line 673, in maker_presign\n    signed = self.w.brpc(\"walletprocesspsbt\", psbt,\n                         {\"htlc_presign\": True, \"p2mr_leaf\": {f\"{f['txid']}:{f['vout']}\": 0},\n                          \"min_confirmations\": MIN_CONF[\"btx\"],\n                          \"min_refund_margin\": NATIVE_PRESIGN_MARGIN_BTX}, wallet=k[\"wallet\"])\n  File \"/Users/admin/Documents/Claude/BTX_SwapNet_lab/swap_nutzer_zu_nutzer_20261211/demo/labkit.py\", line 113, in __call__\n    raise RpcError(json.loads(e.read()).get(\"error\")) from None\nlabkit.RpcError: {'code': -25, 'message': 'htlc_presign: funding output c03cb17a0b2f442b873323b402892fdb514cc238a904c01a6b5d49ede373b6d8:0 is unconfirmed: the funder can still replace it. Presign once it is confirmed, or pass {\"allow_unconfirmed_funding\": true}'}\n",
+   "passed": false,
+   "seconds": 5.5
+  }
+ },
+ "started": "2026-12-15T01:45:32Z",
+ "core": {
+  "core": "btx-swap-core",
+  "protocol": 2
+ },
+ "versions": {
+  "btxd": "/BTX:0.34.18/",
+  "bitcoind": "/Satoshi:32.1.0/"
+ },
+ "core_calls": 55,
+ "finished": "2026-12-15T01:46:35Z",
+ "index_retries": []
+}

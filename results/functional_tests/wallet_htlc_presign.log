@@ -1,0 +1,23 @@
+2026-12-15T02:43:16.104000Z TestFramework (INFO): PRNG seed is: 6748829193983966363
+2026-12-15T02:43:16.106000Z TestFramework (INFO): Initializing test directory /private/tmp/claude-501/s/854253928828/scratchpad/ft/wallet_htlc_presign
+2026-12-15T02:43:23.943000Z TestFramework (INFO): Without htlc_presign the claim leaf is not signed without the preimage
+2026-12-15T02:43:23.972000Z TestFramework (INFO): htlc_presign needs sign=true and a selected leaf
+2026-12-15T02:43:23.973000Z TestFramework (INFO): htlc_presign needs sighashtype DEFAULT or ALL
+2026-12-15T02:43:23.977000Z TestFramework (INFO): Explicit pre-refund margin is strict, bounded and shared with buildhtlcclaim
+2026-12-15T02:43:23.984000Z TestFramework (INFO): Presign the claim leaf; the PSBT stays incomplete and holds no preimage
+2026-12-15T02:43:23.987000Z TestFramework (INFO): A wrong preimage is still rejected when the PSBT is read
+2026-12-15T02:43:23.988000Z TestFramework (INFO): The presignature commits to the transaction: a changed output does not finalize
+2026-12-15T02:43:23.989000Z TestFramework (INFO): finalizepsbt preimages: only a preimage that the selected claim leaf locks, 32 bytes, hex
+2026-12-15T02:43:23.992000Z TestFramework (INFO): finalizepsbt preimages gives the same claim as adding PSBT_IN_SHA256 by hand
+2026-12-15T02:43:23.996000Z TestFramework (INFO): A wallet without the claimer key gets an error that says so
+2026-12-15T02:43:24.228000Z TestFramework (INFO): An htlc_sha256_legacy claim leaf is not presigned
+2026-12-15T02:43:24.329000Z TestFramework (INFO): finalizepsbt preimages adds nothing to an htlc_sha256_legacy leaf
+2026-12-15T02:43:24.330000Z TestFramework (INFO): The funding and refund options apply only with htlc_presign
+2026-12-15T02:43:24.331000Z TestFramework (INFO): No presign against funding that is unconfirmed or not known, unless allow_unconfirmed_funding is set
+2026-12-15T02:43:24.393000Z TestFramework (INFO): min_confirmations is checked against the funding depth
+2026-12-15T02:43:24.524000Z TestFramework (INFO): No presign once the refund path is final, unless allow_late_claim is set
+2026-12-15T02:43:24.714000Z TestFramework (INFO): The refund leaf of a funding that is not broadcast yet can still be signed
+2026-12-15T02:43:24.716000Z TestFramework (INFO): Watchtower: pass the real preimage to finalizepsbt without the wallet, broadcast
+2026-12-15T02:43:24.874000Z TestFramework (INFO): Stopping nodes
+2026-12-15T02:43:25.524000Z TestFramework (INFO): Cleaning up /private/tmp/claude-501/s/854253928828/scratchpad/ft/wallet_htlc_presign on exit
+2026-12-15T02:43:25.524000Z TestFramework (INFO): Tests successful

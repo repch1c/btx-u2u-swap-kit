@@ -1,0 +1,42 @@
+node /BTX:0.34.18/; core {"core":"btx-swap-core","protocol":2}; pq_signing {"mldsa_relay_window_blocks":960,"mldsa_mempool_allowed":true,"slhdsa_fips205_height":10,"slhdsa_fips205_required":true}
+
+[A1] the node locks BTX for the wallet; the wallet claims with the preimage
+PASS  [A1] the node's exportpqkey is an ML-DSA-44 key
+PASS  [A1] core 0.2.5 writes the node's descriptor and address  (btxrt1zv2mnrgxy0m3h9qgpvpw68zumkehaz3g3rjwlaa44a0x2ap0p3awqd4hdnw)
+PASS  [A1] qID writes the same lock
+PASS  [A1] the node watches the lock (importdescriptors)
+PASS  [A1] core: the reveal guard lets the claim through (no disable height)  ({"ok":true})
+PASS  [A1] qID checks the node's lock before the reveal  (59 blocks left)
+PASS  [A1] the wallet's claim (qID signature) is accepted by the node  (accepted, vsize 3945)
+PASS  [A1] mined, the lock is empty
+
+[A2] the node locks, the wallet never claims, the node refunds at T
+PASS  [A2] core writes the node's lock
+PASS  [A2] at tip 111 = T the node's buildhtlcrefund is accepted  (accepted, vsize 3877; before T: ok)
+PASS  [A2] mined, the lock is empty
+
+[B1] the wallet builds the lock with core; the node claims it with the preimage
+PASS  [B1] the node reads core's lock to the same descriptor and address
+PASS  [B1] the node watches it
+PASS  [B1] the node's buildhtlcclaim on core's lock is accepted  (accepted, vsize 3945)
+PASS  [B1] mined, the lock is empty
+PASS  [B1] the wallet reads the preimage from the node's claim
+
+[B2] the wallet builds the lock with core; nobody claims; the wallet refunds at T
+PASS  [B2] core and qID write the same lock
+PASS  [B2] the wallet's refund (qID) is refused before T and accepted at tip 122 = T  (before: refused: non-final; at T: accepted, vsize 3877)
+PASS  [B2] mined, the lock is empty
+
+[C] restart with -mldsadisableheight=1623: the window opens at 663, margin 144
+PASS  [C] the node reports the disable height, and core reads it from getblockchaininfo  ({"tip_height":123,"mldsa_disable_height":1623})
+PASS  [C] core refuses a new lock with T 518 (MLDSA_CUTOFF) and builds T 517  (MLDSA_CUTOFF)
+PASS  [C] qID refuses the same lock  (mldsa_cutoff)
+PASS  [C] the lock core still builds is the node's
+PASS  [C] at tip 518 core's reveal guard says MLDSA_CUTOFF, and so does qID  (core {"error":"MLDSA_CUTOFF"}, qID mldsa_cutoff)
+PASS  [C] a spend of the open lock is still built and taken inside the margin  (accepted, vsize 3945)
+PASS  [C] tip 661: core (margin 0) lets it through and the node takes the ML-DSA spend  (core {"ok":true}, node accepted, vsize 3945)
+PASS  [C] tip 662: core (margin 0) says MLDSA_CUTOFF and the node refuses the same spend  (core {"error":"MLDSA_CUTOFF"}, node refused: mempool-script-verify-flag-failed (Attempted to use a disabled opcode))
+PASS  [C] at tip 663 the node still refuses it  (refused: mempool-script-verify-flag-failed (Attempted to use a disabled opcode))
+      the node's own refund past T at the window: built
+
+28 pass, 0 fail

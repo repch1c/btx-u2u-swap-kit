@@ -1,0 +1,56 @@
+2026-12-15T02:43:36.266000Z TestFramework (INFO): PRNG seed is: 8401232316406789999
+2026-12-15T02:43:36.266000Z TestFramework (INFO): Initializing test directory /private/tmp/claude-501/s/854253928828/scratchpad/ft/wallet_htlc_review
+2026-12-15T02:43:43.376000Z TestFramework (INFO): [PASS] R1.1 RPC rejects 1/31/33/64-byte preimages 
+2026-12-15T02:43:43.376000Z TestFramework (INFO): [PASS] R1.2 RPC rejects wrong 32-byte preimage 
+2026-12-15T02:43:43.482000Z TestFramework (INFO): [PASS] R1.3 sender wallet cannot build the claim (no claimer key) 
+2026-12-15T02:43:43.484000Z TestFramework (INFO): [PASS] R1.4 mempool rejects 33-byte preimage witness bad-witness-p2mr-htlc-preimage-size
+2026-12-15T02:43:43.569000Z TestFramework (INFO): [PASS] R1.5 block rejects 33-byte preimage witness (consensus) mandatory-script-verify-flag-failed (Invalid HTLC preimage size), input 0 of 6ef5a9b697ce9
+2026-12-15T02:43:43.630000Z TestFramework (INFO): [PASS] R1.6 flipped signature byte rejected (mempool+block) mempool-script-verify-flag-failed (Invalid ML-DSA signature) / block: mandatory-script-verify-flag-failed (Script evaluated without error but finished with a false/empty 
+2026-12-15T02:43:43.724000Z TestFramework (INFO): [PASS] R1.7 grafted claim witness rejected in a block mandatory-script-verify-flag-failed (Script evaluated without error but finished with a false/empty 
+2026-12-15T02:43:43.834000Z TestFramework (INFO): [PASS] R1.0 positive control: valid claim mined with generateblock 
+2026-12-15T02:43:43.877000Z TestFramework (INFO): [PASS] R1.8 claim confirms; refund of the spent output is impossible 
+2026-12-15T02:43:43.962000Z TestFramework (INFO): [PASS] R2.1 buildhtlcrefund with locktime < CLTV RPC refused: Failed to sign/finalize HTLC refund; check the descriptor, preimage/locktime, and that the wallet owns the required key (-4)
+2026-12-15T02:43:44.264000Z TestFramework (INFO): [PASS] R2.2 tip=L-1: refund(nLockTime=L) not accepted to mempool non-final
+2026-12-15T02:43:44.322000Z TestFramework (INFO): [PASS] R2.3 tip=L-1: refund cannot be mined in block L mandatory-script-verify-flag-failed (Script evaluated without error but finished
+2026-12-15T02:43:44.425000Z TestFramework (INFO): [PASS] R2.4 tip=L: refund accepted (confirms in L+1) 
+2026-12-15T02:43:44.444000Z TestFramework (INFO): [PASS] R3.1 claim still valid after the refund timeout (no claim deadline) 
+2026-12-15T02:43:44.503000Z TestFramework (INFO): [PASS] R3.2 after timeout, a higher-fee refund evicts a claim whose preimage is already public inherent HTLC race; documented in RPC help; default -mempoolrbf is full-RBF so the 0.34.13 opt-in signal changes nothing for default nodes
+2026-12-15T02:43:44.732000Z TestFramework (INFO): [PASS] R3.3 before timeout a refund cannot replace a pending claim non-final
+2026-12-15T02:43:45.080000Z TestFramework (INFO): positive control: new-address lock visible in listunspent: 1
+2026-12-15T02:43:45.080000Z TestFramework (INFO): [PASS] R4.1 the same htlc_sha256() descriptor does not cover a pre-0.34.13 lock (documented) descriptor address btxrt1zr233epsqnnx3cgdjytwxurcwxez3x4cl8lhr2xntmf43689m2t7sem02t9 != pre-0.34.13 address btxrt1z3tl7qkqzwcczf9r65f09669cuxt9las8r5ewfecmkntgaah4mvsqk9g8ue; listunspent(watch) sees 0
+2026-12-15T02:43:45.095000Z TestFramework (INFO): [PASS] R4.2 buildhtlcclaim falls back to the legacy leaf and the claim is valid 
+2026-12-15T02:43:45.101000Z TestFramework (INFO): [PASS] R4.3 buildhtlcrefund falls back to the legacy tree 
+2026-12-15T02:43:45.199000Z TestFramework (INFO): [PASS] R5.1 htlc_tx(): deriveaddresses refused, active import refused {'code': -8, 'message': 'HASH160 htlc_tx(), legacy htlc() and htlc_sha256_legacy
+2026-12-15T02:43:45.207000Z TestFramework (INFO): [PASS] R5.2 htlc_tx(): inactive (recovery) import allowed 
+2026-12-15T02:43:45.208000Z TestFramework (INFO): [PASS] R5.3 refund(0) and identical hex keys rejected 
+2026-12-15T02:43:45.210000Z TestFramework (INFO): pqhd key expr used for R5.4: pqhd(cee39fc98f65cb4...b664cf335/1h/0h/0/*)
+2026-12-15T02:43:45.210000Z TestFramework (INFO): [PASS] R5.4 same pqhd() key rejected mr(): claim and refund keys must be distinct (-5)
+2026-12-15T02:43:45.368000Z TestFramework (INFO): [PASS] R6.1 fee = value-1 is refused as a dust output 
+2026-12-15T02:43:45.369000Z TestFramework (INFO): ==== SUMMARY ====
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R1.1 RPC rejects 1/31/33/64-byte preimages :: 
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R1.2 RPC rejects wrong 32-byte preimage :: 
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R1.3 sender wallet cannot build the claim (no claimer key) :: 
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R1.4 mempool rejects 33-byte preimage witness :: bad-witness-p2mr-htlc-preimage-size
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R1.5 block rejects 33-byte preimage witness (consensus) :: mandatory-script-verify-flag-failed (Invalid HTLC preimage size), input 0 of 6ef5a9b697ce9
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R1.6 flipped signature byte rejected (mempool+block) :: mempool-script-verify-flag-failed (Invalid ML-DSA signature) / block: mandatory-script-verify-flag-failed (Script evaluated without error but finished with a false/empty 
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R1.7 grafted claim witness rejected in a block :: mandatory-script-verify-flag-failed (Script evaluated without error but finished with a false/empty 
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R1.0 positive control: valid claim mined with generateblock :: 
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R1.8 claim confirms; refund of the spent output is impossible :: 
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R2.1 buildhtlcrefund with locktime < CLTV :: RPC refused: Failed to sign/finalize HTLC refund; check the descriptor, preimage/locktime, and that the wallet owns the required key (-4)
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R2.2 tip=L-1: refund(nLockTime=L) not accepted to mempool :: non-final
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R2.3 tip=L-1: refund cannot be mined in block L :: mandatory-script-verify-flag-failed (Script evaluated without error but finished
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R2.4 tip=L: refund accepted (confirms in L+1) :: 
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R3.1 claim still valid after the refund timeout (no claim deadline) :: 
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R3.2 after timeout, a higher-fee refund evicts a claim whose preimage is already public :: inherent HTLC race; documented in RPC help; default -mempoolrbf is full-RBF so the 0.34.13 opt-in signal changes nothing for default nodes
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R3.3 before timeout a refund cannot replace a pending claim :: non-final
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R4.1 the same htlc_sha256() descriptor does not cover a pre-0.34.13 lock (documented) :: descriptor address btxrt1zr233epsqnnx3cgdjytwxurcwxez3x4cl8lhr2xntmf43689m2t7sem02t9 != pre-0.34.13 address btxrt1z3tl7qkqzwcczf9r65f09669cuxt9las8r5ewfecmkntgaah4mvsqk9g8ue; listunspent(watch) sees 0
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R4.2 buildhtlcclaim falls back to the legacy leaf and the claim is valid :: 
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R4.3 buildhtlcrefund falls back to the legacy tree :: 
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R5.1 htlc_tx(): deriveaddresses refused, active import refused :: {'code': -8, 'message': 'HASH160 htlc_tx(), legacy htlc() and htlc_sha256_legacy
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R5.2 htlc_tx(): inactive (recovery) import allowed :: 
+2026-12-15T02:43:45.369000Z TestFramework (INFO): PASS    R5.3 refund(0) and identical hex keys rejected :: 
+2026-12-15T02:43:45.370000Z TestFramework (INFO): PASS    R5.4 same pqhd() key rejected :: mr(): claim and refund keys must be distinct (-5)
+2026-12-15T02:43:45.370000Z TestFramework (INFO): PASS    R6.1 fee = value-1 is refused as a dust output :: 
+2026-12-15T02:43:45.425000Z TestFramework (INFO): Stopping nodes
+2026-12-15T02:43:45.898000Z TestFramework (INFO): Cleaning up /private/tmp/claude-501/s/854253928828/scratchpad/ft/wallet_htlc_review on exit
+2026-12-15T02:43:45.898000Z TestFramework (INFO): Tests successful

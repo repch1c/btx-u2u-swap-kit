@@ -1,0 +1,35 @@
+{
+ "status": "FAIL",
+ "scenarios": {
+  "J7 btc_to_btx the maker bumps its lock: refuse, or sign the refund again": {
+   "plain_bump": "bumped without signing again",
+   "first_lock": "6e713704abf7e02efa5ccaf38d701bc3923e8b4720798cfd2f0242fb01a72501",
+   "bumped_lock": "7b7edc4f1bda3733265d4cab19b27414bede0d0ab596526b34596eb68b1177ea",
+   "bumped_conf": 3,
+   "maker_refund": 199980000,
+   "passed": false,
+   "seconds": 13.9
+  },
+  "J7 btx_to_btc the maker bumps its lock: refuse, or sign the refund again": {
+   "plain_bump": "bumped without signing again",
+   "first_lock": "11e62879c1d599f69aada2232c1d188d3223de9d328d8621579cd25abe0946cc",
+   "bumped_lock": "0dd68b0479b24ecd2e513af99fe60fc3d5481472e2f8ab8a702e16a1e9383ff0",
+   "bumped_conf": 2,
+   "maker_refund": 49999600,
+   "passed": false,
+   "seconds": 13.8
+  }
+ },
+ "started": "2026-12-15T01:53:27Z",
+ "core": {
+  "core": "btx-swap-core",
+  "protocol": 2
+ },
+ "versions": {
+  "btxd": "/BTX:0.34.18/",
+  "bitcoind": "/Satoshi:32.1.0/"
+ },
+ "core_calls": 31,
+ "finished": "2026-12-15T01:54:23Z",
+ "index_retries": []
+}

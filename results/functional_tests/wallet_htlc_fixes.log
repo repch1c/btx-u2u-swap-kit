@@ -1,0 +1,64 @@
+2026-12-15T02:43:25.789000Z TestFramework (INFO): PRNG seed is: 6245390879103461634
+2026-12-15T02:43:25.790000Z TestFramework (INFO): Initializing test directory /private/tmp/claude-501/s/854253928828/scratchpad/ft/wallet_htlc_fixes
+2026-12-15T02:43:32.949000Z TestFramework (INFO): [PASS] F2.1 same pqhd() key in claim and refund rejected mr(): claim and refund keys must be distinct (-5)
+2026-12-15T02:43:32.950000Z TestFramework (INFO): [PASS] F2.2 every claim/refund pair is compared, not only the last mr(): claim and refund keys must be distinct (-5)
+2026-12-15T02:43:32.950000Z TestFramework (INFO): [PASS] F2.3 buildhtlcclaim compares the EXPANDED keys (pqhd vs the same key in hex) Atomic-swap descriptor: claim and refund keys must be distinct (-8)
+2026-12-15T02:43:33.012000Z TestFramework (INFO): [PASS] N5.1 getdescriptorinfo output for a 3-leaf mr() parses again ok
+2026-12-15T02:43:33.023000Z TestFramework (INFO): [PASS] N5.2 a wallet that imported a 3-leaf mr() descriptor loads again import=True; reload: ok
+2026-12-15T02:43:33.354000Z TestFramework (INFO): [PASS] F3.1 htlc_sha256_legacy() import makes the pre-0.34.13 lock visible import=True listunspent=1
+2026-12-15T02:43:33.360000Z TestFramework (INFO): [PASS] F3.2 buildhtlcclaim accepts the htlc_sha256_legacy() descriptor directly 
+2026-12-15T02:43:33.360000Z TestFramework (INFO): [PASS] F3.3 htlc_sha256_legacy() is recovery-only (no new address) HASH160 htlc_tx(), legacy htlc() and htlc_sha256_legacy() are recovery-only and 
+2026-12-15T02:43:33.556000Z TestFramework (INFO): [PASS] F6.1 buildhtlcclaim refuses a dust output fee leaves a dust output; lower the fee (-8)
+2026-12-15T02:43:33.556000Z TestFramework (INFO): [PASS] F6.2 buildhtlcclaim refuses a fee above -maxtxfee fee 1.00 exceeds -maxtxfee 0.10 (-8)
+2026-12-15T02:43:33.557000Z TestFramework (INFO): [PASS] F6.3 buildhtlcrefund refuses a dust output fee leaves a dust output; lower the fee (-8)
+2026-12-15T02:43:33.557000Z TestFramework (INFO): [PASS] F8.1 min_confirmations of 0 is rejected min_confirmations must be at least 1 (-8)
+2026-12-15T02:43:33.557000Z TestFramework (INFO): [PASS] F8.2 min_confirmations waits for the caller-chosen depth HTLC funding output has 1 confirmations but min_confirmations is 2. The preimage will not 
+2026-12-15T02:43:33.558000Z TestFramework (INFO): [PASS] F8.3 a confirmation wait that reaches the refund height is refused Waiting for min_confirmations 100000 would make the refund path final (requested depth is 
+2026-12-15T02:43:33.558000Z TestFramework (INFO): [PASS] F8.4 allow_unconfirmed_funding cannot be combined with min_confirmations allow_unconfirmed_funding cannot be combined with min_confirmations (-8)
+2026-12-15T02:43:33.558000Z TestFramework (INFO): [PASS] F9.1 deriveaddresses refuses a refund timestamp that is already past HTLC refund timestamp is already in the past and cannot be used for a new address or an ac
+2026-12-15T02:43:33.561000Z TestFramework (INFO): [PASS] F9.2 a watch-only import of a matured refund timestamp still succeeds {'success': True, 'warnings': ['Not all private keys provided. Some wallet functionality m
+2026-12-15T02:43:33.561000Z TestFramework (INFO): [PASS] F9.3 an active import of a past refund timestamp is refused {'success': False, 'error': {'code': -8, 'message': 'HTLC refund timestamp is already in the past and cannot be used for
+2026-12-15T02:43:33.563000Z TestFramework (INFO): [PASS] F9.4 a future refund timestamp still derives an address 
+2026-12-15T02:43:33.571000Z TestFramework (INFO): [PASS] F7.1 generateblock raises when the block fails validation block dd9904af67c263a23615f949fcf281d88eccd79727179bfe6c4686c2834d1cd1 was rejected by validation (s
+2026-12-15T02:43:33.637000Z TestFramework (INFO): [PASS] N2.1 buildhtlcclaim refuses to reveal the preimage against an unconfirmed funding output HTLC funding output is unconfirmed: the funder can still replace it after seeing the preim
+2026-12-15T02:43:33.645000Z TestFramework (INFO): [PASS] O-N2 a funder can double-spend an unconfirmed lock after seeing the claim's preimage claim and funding evicted by a full-RBF double spend; the preimage was already broadcast
+2026-12-15T02:43:34.063000Z TestFramework (INFO): [PASS] F5.1 buildhtlcclaim refuses once the refund is already final The refund path is already final (refund locktime 111, tip height 111). Revealing the prei
+2026-12-15T02:43:34.077000Z TestFramework (INFO): [PASS] F5.2 allow_late_claim=true still builds the claim 
+2026-12-15T02:43:34.322000Z TestFramework (INFO): [PASS] N3.1 bridge planout refuses refund_lock_height >= 500000000 (a time, not a height) refund_lock_height must be a block height below 500000000 (larger values are a Unix time to CLTV) (-
+2026-12-15T02:43:34.485000Z TestFramework (INFO): [PASS] O1.1 buildhtlcrefund refuses a height nLockTime for a time CLTV Failed to sign/finalize HTLC refund; check the descriptor, preimage/locktime, an
+2026-12-15T02:43:35.113000Z TestFramework (INFO): [PASS] O1.2 time-locked refund enters the mempool exactly when tip MTP > locktime locktime 1797303826, first accepted at MTP 1797303827
+2026-12-15T02:43:35.115000Z TestFramework (INFO): [PASS] O1.3 a time-locked lock past its MTP timeout is also treated as a late claim (F5) refused without allow_late_claim
+2026-12-15T02:43:35.919000Z TestFramework (INFO): [PASS] O2.1 a reorg deeper than (timeout - claim height) lets the refund replace a confirmed claim claim confirmed 1 block before the timeout; 3-block reorg; refund mined instead
+2026-12-15T02:43:35.919000Z TestFramework (INFO): ==== SUMMARY ====
+2026-12-15T02:43:35.919000Z TestFramework (INFO): PASS F2.1 same pqhd() key in claim and refund rejected :: mr(): claim and refund keys must be distinct (-5)
+2026-12-15T02:43:35.919000Z TestFramework (INFO): PASS F2.2 every claim/refund pair is compared, not only the last :: mr(): claim and refund keys must be distinct (-5)
+2026-12-15T02:43:35.919000Z TestFramework (INFO): PASS F2.3 buildhtlcclaim compares the EXPANDED keys (pqhd vs the same key in hex) :: Atomic-swap descriptor: claim and refund keys must be distinct (-8)
+2026-12-15T02:43:35.919000Z TestFramework (INFO): PASS N5.1 getdescriptorinfo output for a 3-leaf mr() parses again :: ok
+2026-12-15T02:43:35.919000Z TestFramework (INFO): PASS N5.2 a wallet that imported a 3-leaf mr() descriptor loads again :: import=True; reload: ok
+2026-12-15T02:43:35.919000Z TestFramework (INFO): PASS F3.1 htlc_sha256_legacy() import makes the pre-0.34.13 lock visible :: import=True listunspent=1
+2026-12-15T02:43:35.919000Z TestFramework (INFO): PASS F3.2 buildhtlcclaim accepts the htlc_sha256_legacy() descriptor directly :: 
+2026-12-15T02:43:35.919000Z TestFramework (INFO): PASS F3.3 htlc_sha256_legacy() is recovery-only (no new address) :: HASH160 htlc_tx(), legacy htlc() and htlc_sha256_legacy() are recovery-only and 
+2026-12-15T02:43:35.919000Z TestFramework (INFO): PASS F6.1 buildhtlcclaim refuses a dust output :: fee leaves a dust output; lower the fee (-8)
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS F6.2 buildhtlcclaim refuses a fee above -maxtxfee :: fee 1.00 exceeds -maxtxfee 0.10 (-8)
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS F6.3 buildhtlcrefund refuses a dust output :: fee leaves a dust output; lower the fee (-8)
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS F8.1 min_confirmations of 0 is rejected :: min_confirmations must be at least 1 (-8)
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS F8.2 min_confirmations waits for the caller-chosen depth :: HTLC funding output has 1 confirmations but min_confirmations is 2. The preimage will not 
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS F8.3 a confirmation wait that reaches the refund height is refused :: Waiting for min_confirmations 100000 would make the refund path final (requested depth is 
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS F8.4 allow_unconfirmed_funding cannot be combined with min_confirmations :: allow_unconfirmed_funding cannot be combined with min_confirmations (-8)
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS F9.1 deriveaddresses refuses a refund timestamp that is already past :: HTLC refund timestamp is already in the past and cannot be used for a new address or an ac
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS F9.2 a watch-only import of a matured refund timestamp still succeeds :: {'success': True, 'warnings': ['Not all private keys provided. Some wallet functionality m
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS F9.3 an active import of a past refund timestamp is refused :: {'success': False, 'error': {'code': -8, 'message': 'HTLC refund timestamp is already in the past and cannot be used for
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS F9.4 a future refund timestamp still derives an address :: 
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS F7.1 generateblock raises when the block fails validation :: block dd9904af67c263a23615f949fcf281d88eccd79727179bfe6c4686c2834d1cd1 was rejected by validation (s
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS N2.1 buildhtlcclaim refuses to reveal the preimage against an unconfirmed funding output :: HTLC funding output is unconfirmed: the funder can still replace it after seeing the preim
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS O-N2 a funder can double-spend an unconfirmed lock after seeing the claim's preimage :: claim and funding evicted by a full-RBF double spend; the preimage was already broadcast
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS F5.1 buildhtlcclaim refuses once the refund is already final :: The refund path is already final (refund locktime 111, tip height 111). Revealing the prei
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS F5.2 allow_late_claim=true still builds the claim :: 
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS N3.1 bridge planout refuses refund_lock_height >= 500000000 (a time, not a height) :: refund_lock_height must be a block height below 500000000 (larger values are a Unix time to CLTV) (-
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS O1.1 buildhtlcrefund refuses a height nLockTime for a time CLTV :: Failed to sign/finalize HTLC refund; check the descriptor, preimage/locktime, an
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS O1.2 time-locked refund enters the mempool exactly when tip MTP > locktime :: locktime 1797303826, first accepted at MTP 1797303827
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS O1.3 a time-locked lock past its MTP timeout is also treated as a late claim (F5) :: refused without allow_late_claim
+2026-12-15T02:43:35.920000Z TestFramework (INFO): PASS O2.1 a reorg deeper than (timeout - claim height) lets the refund replace a confirmed claim :: claim confirmed 1 block before the timeout; 3-block reorg; refund mined instead
+2026-12-15T02:43:35.980000Z TestFramework (INFO): Stopping nodes
+2026-12-15T02:43:36.094000Z TestFramework (INFO): Cleaning up /private/tmp/claude-501/s/854253928828/scratchpad/ft/wallet_htlc_fixes on exit
+2026-12-15T02:43:36.094000Z TestFramework (INFO): Tests successful

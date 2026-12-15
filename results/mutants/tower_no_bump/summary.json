@@ -1,0 +1,109 @@
+{
+ "status": "FAIL",
+ "scenarios": {
+  "J4 btc_to_btx fee ladder: refused level skipped, next level replaces": {
+   "claim_tries": [
+    {
+     "kind": "claim",
+     "fee": 10,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 10 < 14'}"
+    },
+    {
+     "kind": "claim",
+     "fee": 400,
+     "result": "accepted: b6f2b563c61b9f2e57152d916913c121e6d219b27391ac396f249bba0478bdb4"
+    },
+    {
+     "kind": "claim",
+     "fee": 10,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 10 < 14'}"
+    },
+    {
+     "kind": "claim",
+     "fee": 400,
+     "result": "accepted: b6f2b563c61b9f2e57152d916913c121e6d219b27391ac396f249bba0478bdb4"
+    }
+   ],
+   "confirmed_level": 400,
+   "maker_received": 49999600,
+   "passed": false,
+   "seconds": 7.1
+  },
+  "J5-4 btc_to_btx J4 with one tower down": {
+   "claim_tries": [
+    {
+     "kind": "claim",
+     "fee": 10,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 10 < 14'}"
+    },
+    {
+     "kind": "claim",
+     "fee": 400,
+     "result": "accepted: efd62d28c14323675c41276a0cff855f26d8d1206089d43ca996756f9ebcbfb2"
+    }
+   ],
+   "confirmed_level": 400,
+   "maker_received": 49999600,
+   "passed": false,
+   "seconds": 7.0
+  },
+  "J4 btx_to_btc fee ladder: refused level skipped, next level replaces": {
+   "claim_tries": [
+    {
+     "kind": "claim",
+     "fee": 2000,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 2000 < 3945'}"
+    },
+    {
+     "kind": "claim",
+     "fee": 20000,
+     "result": "accepted: 37f78479345cd629501ca2c6e2ff1834809cbf273cf0e14ad962f43aee94cbe3"
+    },
+    {
+     "kind": "claim",
+     "fee": 2000,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 2000 < 3945'}"
+    },
+    {
+     "kind": "claim",
+     "fee": 20000,
+     "result": "accepted: 37f78479345cd629501ca2c6e2ff1834809cbf273cf0e14ad962f43aee94cbe3"
+    }
+   ],
+   "confirmed_level": 20000,
+   "maker_received": 199980000,
+   "passed": false,
+   "seconds": 7.4
+  },
+  "J5-4 btx_to_btc J4 with one tower down": {
+   "claim_tries": [
+    {
+     "kind": "claim",
+     "fee": 2000,
+     "result": "refused: {'code': -26, 'message': 'min relay fee not met, 2000 < 3945'}"
+    },
+    {
+     "kind": "claim",
+     "fee": 20000,
+     "result": "accepted: fb96991f16e5fa1a9598b1d5622185fe339911071c87a214e2fab1a86390674a"
+    }
+   ],
+   "confirmed_level": 20000,
+   "maker_received": 199980000,
+   "passed": false,
+   "seconds": 7.9
+  }
+ },
+ "started": "2026-12-15T01:51:51Z",
+ "core": {
+  "core": "btx-swap-core",
+  "protocol": 2
+ },
+ "versions": {
+  "btxd": "/BTX:0.34.18/",
+  "bitcoind": "/Satoshi:32.1.0/"
+ },
+ "core_calls": 53,
+ "finished": "2026-12-15T01:52:48Z",
+ "index_retries": []
+}
