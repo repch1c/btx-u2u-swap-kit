@@ -8,6 +8,8 @@ A regtest demo of the light-wallet path from btxchain/btx#706. Two app users swa
 
 Results of the runs behind the write-up in #706 are in `RESULTS.md` and `results/`.
 
+The rules for wallets and watchtowers (when to reveal the secret, when no claim may be stopped, what a watchtower does) are in `SWAP_RULES.md`.
+
 How this relates to SwapNet's consumer v1 (`doc/swapnet/CONSUMER_V1.md`): there the phone is the taker, the maker is always on, and towers come in v2. This demo covers both: the towers with refund (J1 to J7) are v2 evidence; J8 is the v1 always-on maker; I1 is the index quorum. Where this demo and CONSUMER_V1 differ (for example the key and secret derivation), CONSUMER_V1 is the reference.
 
 ```
