@@ -93,6 +93,8 @@ The tip, the confirmations and the median time past are only as good as their so
 - I1 runs three indexes, of which two must agree.
 - The consumer reference asks a quorum of independent index operators and refuses when they disagree.
 
+The time form needs the median time past of the tip, as the node reports it (`getblockchaininfo` `mediantime`). It is never a device clock and never the tip block's own timestamp. A wallet whose chain source does not give that value must not use the time form. As of 16 December 2026, EasyNode's witness does not serve it yet. It serves what height locks need.
+
 ## 7. Height locks and time locks
 
 SwapNet v1 uses height locks on BTX. The two kinds follow the same rules, with these differences, which are also btxd's (`src/wallet/htlc_claim_policy.h`):
