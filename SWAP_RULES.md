@@ -68,7 +68,7 @@ The reason: a late claim can still win the race against the refund, and a refuse
 How this looks in the calls:
 - **btxd.** A watchtower finishes with `finalizepsbt` and `preimages`, which has no margin option. `buildhtlcclaim` refuses a claim on a final refund by default. Pass `allow_late_claim` only in this case, once the secret is public, never before the reveal.
 - **qID.** Leave `claimCutoff` out. It is off unless given. `checkHtlcTerms` with `before: 'reveal'` is a check before the reveal, not a gate afterwards.
-- **ML-DSA switch-off.** qID's ML-DSA switch-off rule (`mldsa_cutoff`) is separate from `claimCutoff`. It is the one qID check that can still refuse a signature after the secret is public, and only when a `chainState` with a switch-off height is given. Today no switch-off height is set. If one is set, plan the timers of a swap with ML-DSA keys so that they end well before it: qID already refuses a new lock whose refund falls too close to it.
+- **ML-DSA switch-off.** qID's ML-DSA switch-off rule (`mldsa_cutoff`) is separate from `claimCutoff`. qID never refuses the claim or the refund of an open swap lock (the two-leaf lock `buildHtlc` builds) because of it. It refuses only a new lock, or a presign, whose refund comes too close to the switch-off. Today no switch-off height is set. If one is set, nodes stop relaying ML-DSA spends 960 blocks before it, so plan the timers of a swap with ML-DSA keys to end well before that.
 
 ## 5. Watchtowers
 
